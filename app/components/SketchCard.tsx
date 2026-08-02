@@ -58,7 +58,7 @@ export default function SketchCard({ dateKey, sketch, isToday }: SketchCardProps
       ) : (
         <EmptyDot aria-hidden="true" />
       )}
-      {isToday ? <TodayMarker /> : null}
+      {isToday ? <TodayMarker variant="triangle" /> : null}
     </Cell>
   );
 }

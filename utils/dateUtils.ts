@@ -1,5 +1,5 @@
 export const GRID_DAYS = 365;
-export const GRID_COLUMNS = 14;
+export const GRID_COLUMNS = 10;
 
 /** Format a Date as YYYY-MM-DD in local time. */
 export function toDateKey(date: Date): string {

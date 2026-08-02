@@ -85,14 +85,16 @@ const ThemeToggle = styled.button`
 `;
 
 const CanvasWrap = styled.div`
-  flex: 1;
-  min-height: 240px;
+  aspect-ratio: 1;
+  width: calc(100% - 2rem);
+  max-width: 100%;
   margin: 0 1rem;
   border: 2px solid ${({ theme }) => theme.ink};
   border-radius: 12px;
   overflow: hidden;
   touch-action: none;
   background: ${({ theme }) => theme.background};
+  flex-shrink: 0;
 `;
 
 const Canvas = styled.canvas`
