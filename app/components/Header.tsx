@@ -1,6 +1,8 @@
 "use client";
 
+import { FiMoon, FiSun } from "react-icons/fi";
 import styled from "styled-components";
+import { useLocale } from "@/app/components/LocaleProvider";
 import { useThemeMode } from "@/app/components/ThemeProvider";
 
 const HeaderBar = styled.header`
@@ -13,6 +15,20 @@ const HeaderBar = styled.header`
   top: 0;
   z-index: 20;
   background: ${({ theme }) => theme.background};
+`;
+
+const BrandRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+`;
+
+const BrandMark = styled.img`
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  display: block;
 `;
 
 const Brand = styled.h1`
@@ -46,20 +62,20 @@ const ToggleButton = styled.button`
   min-width: 2.75rem;
   min-height: 2.75rem;
   border-radius: 999px;
-  border: 2px solid ${({ theme }) => theme.ink};
-  color: ${({ theme }) => theme.ink};
+  border: none;
+  background: #1e3a8a;
+  color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: background 0.15s ease, color 0.15s ease;
+  font-size: 1.15rem;
 
-  &:hover {
-    background: ${({ theme }) => theme.ink};
-    color: ${({ theme }) => theme.background};
+  svg {
+    transition: transform 0.25s ease;
+  }
+
+  &:hover svg {
+    transform: rotate(25deg);
   }
 `;
 
@@ -75,11 +91,17 @@ export default function Header({
   title,
 }: HeaderProps) {
   const { mode, toggleTheme } = useThemeMode();
+  const { t } = useLocale();
 
   return (
     <HeaderBar>
       <TitleBlock>
-        {showBrand ? <Brand>Dood</Brand> : null}
+        {showBrand ? (
+          <BrandRow>
+            <BrandMark src="/Dood-D.svg" alt="" width={64} height={64} aria-hidden />
+            <Brand>Dood</Brand>
+          </BrandRow>
+        ) : null}
         {!showBrand && title ? <PageTitle>{title}</PageTitle> : null}
         {counter ? <Subtitle>{counter}</Subtitle> : null}
       </TitleBlock>
@@ -87,11 +109,11 @@ export default function Header({
         type="button"
         onClick={toggleTheme}
         aria-label={
-          mode === "light" ? "Switch to dark mode" : "Switch to light mode"
+          mode === "light" ? t("switchToDark") : t("switchToLight")
         }
-        title={mode === "light" ? "Dark mode" : "Light mode"}
+        title={mode === "light" ? t("darkMode") : t("lightMode")}
       >
-        {mode === "light" ? "Dark" : "Light"}
+        {mode === "light" ? <FiMoon aria-hidden /> : <FiSun aria-hidden />}
       </ToggleButton>
     </HeaderBar>
   );

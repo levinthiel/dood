@@ -2,6 +2,7 @@
 
 import styled from "styled-components";
 import SketchCard from "@/app/components/SketchCard";
+import { useLocale } from "@/app/components/LocaleProvider";
 import { GRID_COLUMNS } from "@/utils/dateUtils";
 import type { Sketch } from "@/utils/storage";
 
@@ -20,8 +21,10 @@ interface GridProps {
 }
 
 export default function Grid({ dates, sketches, todayKey }: GridProps) {
+  const { t } = useLocale();
+
   return (
-    <GridWrap role="list" aria-label="365-day sketch grid">
+    <GridWrap role="list" aria-label={t("sketchGrid")}>
       {dates.map((dateKey) => (
         <div key={dateKey} role="listitem">
           <SketchCard

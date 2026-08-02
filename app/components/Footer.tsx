@@ -1,6 +1,7 @@
 "use client";
 
 import styled from "styled-components";
+import { useLocale } from "@/app/components/LocaleProvider";
 import { resetAllSketches } from "@/utils/storage";
 
 const FooterBar = styled.footer`
@@ -9,23 +10,27 @@ const FooterBar = styled.footer`
 `;
 
 const ResetButton = styled.button`
-  font-size: 0.85rem;
-  color: ${({ theme }) => theme.danger};
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  padding: 0.5rem 0.75rem;
+  font-family: ${({ theme }) => theme.fontTitle};
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: #fff;
+  background: #1e3a8a;
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1.35rem;
   min-height: 2.5rem;
 
   &:hover {
-    opacity: 0.8;
+    opacity: 0.9;
   }
 `;
 
 export default function Footer() {
+  const { t } = useLocale();
+
   const handleReset = () => {
-    const confirmed = window.confirm(
-      "Reset all sketches? This clears every doodle and restarts the 365-day grid from today. This cannot be undone."
-    );
+    const confirmed = window.confirm(t("resetConfirm"));
     if (!confirmed) return;
     resetAllSketches();
     window.location.href = "/";
@@ -34,7 +39,7 @@ export default function Footer() {
   return (
     <FooterBar>
       <ResetButton type="button" onClick={handleReset}>
-        Reset All Sketches
+        {t("resetAll")}
       </ResetButton>
     </FooterBar>
   );

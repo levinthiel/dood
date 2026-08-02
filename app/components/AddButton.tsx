@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { FiPlus } from "react-icons/fi";
 import styled from "styled-components";
+import { useLocale } from "@/app/components/LocaleProvider";
 
 const Fab = styled(Link)`
   position: fixed;
@@ -17,7 +19,7 @@ const Fab = styled(Link)`
   justify-content: center;
   background: ${({ theme }) => theme.ink};
   color: ${({ theme }) => theme.background};
-  font-size: 2rem;
+  font-size: 1.65rem;
   line-height: 1;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   transition: transform 0.15s ease, opacity 0.15s ease;
@@ -36,11 +38,12 @@ interface AddButtonProps {
 }
 
 export default function AddButton({ visible }: AddButtonProps) {
+  const { t } = useLocale();
   if (!visible) return null;
 
   return (
-    <Fab href="/create" aria-label="Create today's sketch">
-      <span aria-hidden="true">+</span>
+    <Fab href="/create" aria-label={t("createTodaySketch")}>
+      <FiPlus aria-hidden />
     </Fab>
   );
 }

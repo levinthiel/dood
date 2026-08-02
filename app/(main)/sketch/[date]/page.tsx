@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import styled from "styled-components";
 import Header from "@/app/components/Header";
+import { useLocale } from "@/app/components/LocaleProvider";
 import { useAppData } from "@/app/components/useAppData";
 import { downloadDataUrl } from "@/utils/canvasUtils";
 import {
@@ -99,6 +100,7 @@ export default function SketchDetailPage() {
   const params = useParams<{ date: string }>();
   const router = useRouter();
   const hydrated = useHasHydrated();
+  const { t, localeTag } = useLocale();
   const dateKey = params.date;
   const data = useAppData();
   const validKey = Boolean(dateKey && /^\d{4}-\d{2}-\d{2}$/.test(dateKey));
@@ -119,29 +121,34 @@ export default function SketchDetailPage() {
   if (!hydrated || !validKey || !sketch) {
     return (
       <Page>
-        <Header showBrand title="Sketch" />
-        <Message>Loading sketch…</Message>
+        <Header showBrand title={t("sketch")} />
+        <Message>{t("loadingSketch")}</Message>
       </Page>
     );
   }
 
+  const longDate = formatLongDate(dateKey, localeTag);
+
   return (
     <Page>
-      <Header showBrand={false} title={formatSketchTitle(sketch.timestamp)} />
+      <Header
+        showBrand={false}
+        title={formatSketchTitle(sketch.timestamp, localeTag)}
+      />
       <Content>
-        <DateLine>{formatLongDate(dateKey)}</DateLine>
+        <DateLine>{longDate}</DateLine>
         <ImageFrame>
           <SketchImage
             src={sketch.dataUrl}
-            alt={`Sketch from ${formatLongDate(dateKey)}`}
+            alt={t("sketchFrom", { date: longDate })}
           />
         </ImageFrame>
         {sketch.notes ? <Notes>{sketch.notes}</Notes> : null}
         <Actions>
           <ActionButton type="button" $primary onClick={handleDownload}>
-            Download PNG
+            {t("downloadPng")}
           </ActionButton>
-          <BackLink href="/">Back</BackLink>
+          <BackLink href="/">{t("back")}</BackLink>
         </Actions>
       </Content>
     </Page>

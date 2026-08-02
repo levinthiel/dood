@@ -61,10 +61,13 @@ export function isTodayInGrid(gridStart: string, todayKey = getTodayKey()): bool
 /**
  * Title style used on create / detail: "Wednesday, 12:31"
  */
-export function formatSketchTitle(timestamp: number): string {
+export function formatSketchTitle(
+  timestamp: number,
+  locale?: string
+): string {
   const date = new Date(timestamp);
-  const weekday = date.toLocaleDateString(undefined, { weekday: "long" });
-  const time = date.toLocaleTimeString(undefined, {
+  const weekday = date.toLocaleDateString(locale, { weekday: "long" });
+  const time = date.toLocaleTimeString(locale, {
     hour: "numeric",
     minute: "2-digit",
     hour12: false,
@@ -75,8 +78,8 @@ export function formatSketchTitle(timestamp: number): string {
 /**
  * Longer readable date for detail context: "Wednesday, July 31, 2026"
  */
-export function formatLongDate(dateKey: string): string {
-  return parseDateKey(dateKey).toLocaleDateString(undefined, {
+export function formatLongDate(dateKey: string, locale?: string): string {
+  return parseDateKey(dateKey).toLocaleDateString(locale, {
     weekday: "long",
     year: "numeric",
     month: "long",

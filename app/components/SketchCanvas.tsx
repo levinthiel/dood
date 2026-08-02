@@ -7,7 +7,9 @@ import {
   useState,
 } from "react";
 import { useRouter } from "next/navigation";
+import { FiRotateCcw, FiX } from "react-icons/fi";
 import styled from "styled-components";
+import { useLocale } from "@/app/components/LocaleProvider";
 import { useThemeMode } from "@/app/components/ThemeProvider";
 import {
   drawStroke,
@@ -57,15 +59,19 @@ const ToolRow = styled.div`
   flex-shrink: 0;
 `;
 
-const ToolButton = styled.button<{ $primary?: boolean }>`
+const ToolButton = styled.button<{ $primary?: boolean; $icon?: boolean }>`
   min-height: 2.5rem;
-  padding: 0.45rem 0.9rem;
+  min-width: ${({ $icon }) => ($icon ? "2.5rem" : "auto")};
+  padding: ${({ $icon }) => ($icon ? "0.45rem" : "0.45rem 0.9rem")};
   border-radius: 999px;
   border: 2px solid ${({ theme }) => theme.ink};
   background: ${({ theme, $primary }) => ($primary ? theme.ink : "transparent")};
   color: ${({ theme, $primary }) => ($primary ? theme.background : theme.ink)};
-  font-size: 0.85rem;
+  font-size: ${({ $icon }) => ($icon ? "1.05rem" : "0.85rem")};
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
   &:disabled {
     opacity: 0.35;
@@ -73,15 +79,22 @@ const ToolButton = styled.button<{ $primary?: boolean }>`
   }
 `;
 
-const ThemeToggle = styled.button`
+const IconButton = styled.button`
   min-width: 2.5rem;
   min-height: 2.5rem;
   border-radius: 999px;
-  border: 2px solid ${({ theme }) => theme.ink};
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  border: none;
+  background: #1e3a8a;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
 `;
 
 const CanvasWrap = styled.div`
@@ -139,7 +152,8 @@ const ErrorText = styled.p`
 
 export default function SketchCanvas() {
   const router = useRouter();
-  const { theme, mode, toggleTheme } = useThemeMode();
+  const { theme } = useThemeMode();
+  const { t, localeTag } = useLocale();
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const strokesRef = useRef<Stroke[]>([]);
@@ -148,8 +162,12 @@ export default function SketchCanvas() {
   const [strokeCount, setStrokeCount] = useState(0);
   const [notes, setNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [title] = useState(() => formatSketchTitle(Date.now()));
+  const [title, setTitle] = useState(() => formatSketchTitle(Date.now()));
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setTitle(formatSketchTitle(Date.now(), localeTag));
+  }, [localeTag]);
 
   const syncCanvasSize = useCallback(() => {
     const wrap = wrapRef.current;
@@ -276,7 +294,7 @@ export default function SketchCanvas() {
         strokesRef.current,
         theme.ink
       );
-      if (!dataUrl) throw new Error("Could not export sketch.");
+      if (!dataUrl) throw new Error(t("exportError"));
 
       const dateKey = getTodayKey();
       saveSketch(dateKey, {
@@ -286,7 +304,7 @@ export default function SketchCanvas() {
       });
       router.push("/");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to save sketch.");
+      setError(err instanceof Error ? err.message : t("saveError"));
       setSaving(false);
     }
   };
@@ -296,31 +314,30 @@ export default function SketchCanvas() {
       <TopBar>
         <Title>{title}</Title>
         <ToolRow>
-          <ThemeToggle
+          <IconButton
             type="button"
-            onClick={toggleTheme}
-            aria-label={
-              mode === "light" ? "Switch to dark mode" : "Switch to light mode"
-            }
+            onClick={() => router.push("/")}
+            aria-label={t("goHome")}
+            disabled={saving}
           >
-            {mode === "light" ? "Dark" : "Light"}
-          </ThemeToggle>
-          <ToolButton
+            <FiX aria-hidden />
+          </IconButton>
+          <IconButton
             type="button"
             onClick={handleUndo}
             disabled={strokeCount === 0 || saving}
-            aria-label="Undo last stroke"
+            aria-label={t("undoAria")}
           >
-            Undo
-          </ToolButton>
+            <FiRotateCcw aria-hidden />
+          </IconButton>
           <ToolButton
             type="button"
             $primary
             onClick={handleSave}
             disabled={strokeCount === 0 || saving}
-            aria-label="Save sketch"
+            aria-label={t("saveAria")}
           >
-            {saving ? "Saving…" : "Save"}
+            {saving ? t("saving") : t("save")}
           </ToolButton>
         </ToolRow>
       </TopBar>
@@ -333,17 +350,17 @@ export default function SketchCanvas() {
           onPointerUp={endStroke}
           onPointerCancel={endStroke}
           onPointerLeave={endStroke}
-          aria-label="Drawing canvas"
+          aria-label={t("drawingCanvas")}
         />
       </CanvasWrap>
 
       <NotesArea>
-        <NotesLabel htmlFor="sketch-notes">Notes (optional)</NotesLabel>
+        <NotesLabel htmlFor="sketch-notes">{t("notesOptional")}</NotesLabel>
         <NotesInput
           id="sketch-notes"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="How are you feeling?"
+          placeholder={t("notesPlaceholder")}
           maxLength={500}
           disabled={saving}
         />

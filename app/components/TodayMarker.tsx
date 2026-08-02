@@ -1,6 +1,7 @@
 "use client";
 
 import styled from "styled-components";
+import { useLocale } from "@/app/components/LocaleProvider";
 
 const Marker = styled.span`
   position: absolute;
@@ -41,6 +42,8 @@ const SrOnly = styled.span`
 `;
 
 export default function TodayMarker({ variant = "both" }: TodayMarkerProps) {
+  const { t } = useLocale();
+
   return (
     <>
       {(variant === "ring" || variant === "both") && (
@@ -49,7 +52,7 @@ export default function TodayMarker({ variant = "both" }: TodayMarkerProps) {
       {(variant === "triangle" || variant === "both") && (
         <Marker aria-hidden="true" />
       )}
-      <SrOnly>Today</SrOnly>
+      <SrOnly>{t("today")}</SrOnly>
     </>
   );
 }

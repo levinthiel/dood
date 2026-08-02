@@ -16,10 +16,10 @@ export interface AppTheme {
 
 export const lightTheme: AppTheme = {
   mode: "light",
-  background: "#F5F5F0",
+  background: "#E0DEE2",
   ink: "#1E3A8A",
   muted: "rgba(30, 58, 138, 0.55)",
-  surface: "rgba(30, 58, 138, 0.06)",
+  surface: "rgba(30, 58, 138, 0.03)",
   emptyDot: "rgba(30, 58, 138, 0.22)",
   todayMarker: "#1E3A8A",
   danger: "#B91C1C",
@@ -33,7 +33,7 @@ export const darkTheme: AppTheme = {
   background: "#1E293B",
   ink: "#FDBA74",
   muted: "rgba(253, 186, 116, 0.55)",
-  surface: "rgba(253, 186, 116, 0.08)",
+  surface: "rgba(253, 186, 116, 0.04)",
   emptyDot: "rgba(253, 186, 116, 0.28)",
   todayMarker: "#FDBA74",
   danger: "#F87171",

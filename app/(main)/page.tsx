@@ -5,6 +5,7 @@ import AddButton from "@/app/components/AddButton";
 import Footer from "@/app/components/Footer";
 import Grid from "@/app/components/Grid";
 import Header from "@/app/components/Header";
+import { useLocale } from "@/app/components/LocaleProvider";
 import { useAppData } from "@/app/components/useAppData";
 import {
   buildGridDates,
@@ -23,6 +24,7 @@ const Page = styled.main`
 
 export default function HomePage() {
   const data = useAppData();
+  const { t } = useLocale();
   const todayKey = getTodayKey();
   const gridStart = resolveGridStart(data.startDate);
   const dates = buildGridDates(gridStart);
@@ -32,7 +34,9 @@ export default function HomePage() {
 
   return (
     <Page>
-      <Header counter={`${count}/${GRID_DAYS} days of growth`} />
+      <Header
+        counter={t("daysOfGrowth", { count, total: GRID_DAYS })}
+      />
       <Grid dates={dates} sketches={data.sketches} todayKey={todayKey} />
       <Footer />
       <AddButton visible={showAdd} />
