@@ -7,7 +7,7 @@ export interface Stroke {
   points: Point[];
 }
 
-export const BRUSH_WIDTH = 4;
+export const BRUSH_WIDTH = 12;
 
 /**
  * Map pointer event coordinates into canvas CSS-pixel space.

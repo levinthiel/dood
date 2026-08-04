@@ -12,6 +12,7 @@ import styled from "styled-components";
 import { useLocale } from "@/app/components/LocaleProvider";
 import { useThemeMode } from "@/app/components/ThemeProvider";
 import {
+  BRUSH_WIDTH,
   drawStroke,
   exportSketchDataUrl,
   getCanvasPoint,
@@ -247,7 +248,7 @@ export default function SketchCanvas() {
 
     const prev = current.points[current.points.length - 2];
     ctx.strokeStyle = theme.ink;
-    ctx.lineWidth = 4;
+    ctx.lineWidth = BRUSH_WIDTH;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.beginPath();
