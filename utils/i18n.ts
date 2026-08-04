@@ -10,10 +10,6 @@ export const localeTags: Record<Locale, string> = {
 
 type Messages = {
   daysOfGrowth: string;
-  switchToDark: string;
-  switchToLight: string;
-  darkMode: string;
-  lightMode: string;
   createTodaySketch: string;
   sketchGrid: string;
   today: string;
@@ -41,10 +37,6 @@ type Messages = {
 
 const en: Messages = {
   daysOfGrowth: "{count}/{total} days of Doods",
-  switchToDark: "Switch to dark mode",
-  switchToLight: "Switch to light mode",
-  darkMode: "Dark mode",
-  lightMode: "Light mode",
   createTodaySketch: "Create today's sketch",
   sketchGrid: "365-day sketch grid",
   today: "Today",
@@ -73,10 +65,6 @@ const en: Messages = {
 
 const de: Messages = {
   daysOfGrowth: "{count}/{total} Tage der Doods",
-  switchToDark: "Zum Dunkelmodus wechseln",
-  switchToLight: "Zum Hellmodus wechseln",
-  darkMode: "Dunkelmodus",
-  lightMode: "Hellmodus",
   createTodaySketch: "Heutige Skizze erstellen",
   sketchGrid: "365-Tage-Skizzenraster",
   today: "Heute",
@@ -105,10 +93,6 @@ const de: Messages = {
 
 const fr: Messages = {
   daysOfGrowth: "{count}/{total} jours de Doods",
-  switchToDark: "Passer en mode sombre",
-  switchToLight: "Passer en mode clair",
-  darkMode: "Mode sombre",
-  lightMode: "Mode clair",
   createTodaySketch: "Créer le croquis du jour",
   sketchGrid: "Grille de croquis sur 365 jours",
   today: "Aujourd'hui",

@@ -22,7 +22,6 @@ export const GlobalStyles = createGlobalStyle`
     font-family: ${({ theme }) => theme.fontBody};
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background 0.2s ease, color 0.2s ease;
   }
 
   a {

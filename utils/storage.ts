@@ -1,4 +1,3 @@
-import type { ThemeMode } from "@/styles/theme";
 import { getTodayKey } from "@/utils/dateUtils";
 
 export const STORAGE_KEY = "dood-app-data";
@@ -11,13 +10,11 @@ export interface Sketch {
 
 export interface AppData {
   sketches: Record<string, Sketch>;
-  theme: ThemeMode;
   startDate: string | null;
 }
 
 const DEFAULT_DATA: AppData = {
   sketches: {},
-  theme: "light",
   startDate: null,
 };
 
@@ -35,7 +32,6 @@ export function loadAppData(): AppData {
     const parsed = JSON.parse(raw) as Partial<AppData>;
     return {
       sketches: parsed.sketches ?? {},
-      theme: parsed.theme === "dark" ? "dark" : "light",
       startDate: typeof parsed.startDate === "string" ? parsed.startDate : null,
     };
   } catch {
@@ -47,16 +43,6 @@ export function saveAppData(data: AppData): void {
   if (!isBrowser()) return;
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   window.dispatchEvent(new Event("dood-storage"));
-}
-
-export function getTheme(): ThemeMode {
-  return loadAppData().theme;
-}
-
-export function setTheme(theme: ThemeMode): void {
-  const data = loadAppData();
-  data.theme = theme;
-  saveAppData(data);
 }
 
 export function getStartDate(): string | null {
@@ -104,7 +90,7 @@ export function saveSketch(
 }
 
 /**
- * Clear all sketches and startDate; keep theme preference.
+ * Clear all sketches and startDate.
  */
 export function resetAllSketches(): AppData {
   const data = loadAppData();

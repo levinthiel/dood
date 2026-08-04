@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import { FiRotateCcw, FiX } from "react-icons/fi";
 import styled from "styled-components";
 import { useLocale } from "@/app/components/LocaleProvider";
-import { useThemeMode } from "@/app/components/ThemeProvider";
+import { theme } from "@/styles/theme";
 import {
   BRUSH_WIDTH,
   drawStroke,
@@ -153,7 +153,6 @@ const ErrorText = styled.p`
 
 export default function SketchCanvas() {
   const router = useRouter();
-  const { theme } = useThemeMode();
   const { t, localeTag } = useLocale();
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -178,7 +177,7 @@ export default function SketchCanvas() {
     if (width <= 0 || height <= 0) return;
     resizeCanvas(canvas, width, height);
     redrawAll(canvas, strokesRef.current, theme.ink, theme.background);
-  }, [theme.background, theme.ink]);
+  }, []);
 
   useEffect(() => {
     const todayKey = getTodayKey();
@@ -199,12 +198,6 @@ export default function SketchCanvas() {
     observer.observe(wrap);
     return () => observer.disconnect();
   }, [syncCanvasSize]);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    redrawAll(canvas, strokesRef.current, theme.ink, theme.background);
-  }, [theme.background, theme.ink]);
 
   const beginStroke = (event: React.PointerEvent<HTMLCanvasElement>) => {
     if (event.pointerType === "touch" && activePointerId.current !== null) {

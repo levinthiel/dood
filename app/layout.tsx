@@ -25,10 +25,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#E0DEE2" },
-    { media: "(prefers-color-scheme: dark)", color: "#1E293B" },
-  ],
+  themeColor: "#E0DEE2",
 };
 
 export default function RootLayout({
